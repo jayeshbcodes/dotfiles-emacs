@@ -29,6 +29,11 @@
 (savehist-mode 1)
 (save-place-mode 1)
 
+;; Comment/uncomment the current line, or every line in the selection.
+;; The stock key, C-x C-;, can't be typed in a terminal (no Ctrl+; there).
+(global-set-key (kbd "C-c ;") #'comment-line)
+(global-set-key (kbd "C-c /") #'comment-line)
+
 ;; Mouse in terminal Emacs (-nw): click to switch window/move point, drag a
 ;; mode line or divider to resize, wheel to scroll. Without this the
 ;; terminal keeps all mouse events to itself. To select text with the

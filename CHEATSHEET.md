@@ -65,7 +65,7 @@ Selecting, cutting, copying:
 | `C-M-\` | Indent the whole selected region (`Tab` alone only indents the current line) |
 | `C-/` or `C-x u` | Undo |
 | `M-;` | With a selection: comment / uncomment those lines. Without one: add a `//` comment at the end of the line |
-| `C-x C-;` | Comment / uncomment the current line (`C-u 3 C-x C-;` for the next 3) |
+| `C-c /` (or `C-c ;`) | Comment / uncomment the current line, or every selected line. Easy to remember: `/` as in `//`, like ⌘/ in VS Code. (Not `C-/`, which is undo.) The stock `C-x C-;` can't be typed in a terminal |
 
 Copies and cuts go to the macOS clipboard too (`xclip-mode` in terminal
 Emacs), so `⌘V` pastes them in other apps, and text copied elsewhere pastes
