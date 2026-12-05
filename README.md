@@ -5,47 +5,41 @@ Claude Code, via Magit. See `CHEATSHEET.md` for the full keybinding reference.
 
 ## Setup on a new machine
 
-**1. Install Emacs 29 or newer** (built-in `eglot` requires it; this was built against 31).
-
-```sh
-# macOS
-brew install emacs
-
-# Debian/Ubuntu
-sudo apt install emacs
-```
-
-**2. Clone this repo as your Emacs config directory.**
-
-If `~/.emacs.d` doesn't already exist:
+Works on macOS and Debian/Ubuntu. Back up an existing config first
+(`mv ~/.emacs.d ~/.emacs.d.bak`), then:
 
 ```sh
 git clone https://github.com/jayeshbcodes/dotfiles-emacs.git ~/.emacs.d
+~/.emacs.d/bootstrap.sh
 ```
 
-If it does exist, back it up first (`mv ~/.emacs.d ~/.emacs.d.bak`) before cloning.
+`bootstrap.sh` is safe to re-run; each step skips what's already there. It:
 
-**3. Launch Emacs.** First launch auto-installs everything.
+1. checks for **Emacs 29+** (built-in `eglot` needs it; this was built
+   against 31) and installs it with `brew`/`apt` if missing. Ubuntu's apt
+   Emacs can be too old: then use `sudo snap install emacs --classic`;
+2. installs the Xcode command-line tools (macOS) or `build-essential` and a
+   clipboard tool, `xclip`/`wl-clipboard` (Linux), for `xclip-mode`;
+3. installs **Rust** with rustup, plus `rust-analyzer`, `rustfmt`, `clippy`
+   and `rust-src`;
+4. clones **[rust-viz](https://github.com/jayeshbcodes/rust-viz)** to
+   `~/rust-viz` (or pulls it) and runs `cargo install --path ~/rust-viz`;
+5. installs **rustlings** if it isn't there;
+6. adds one line to `~/.zshrc` (or `~/.bashrc`) that sources
+   `shell/rust.sh`: `~/.cargo/bin` on `PATH`, and the `rl` alias
+   (rustlings, opening exercises in the running Emacs);
+7. downloads the Emacs packages (`magit`, `rust-mode`, `which-key`,
+   `company`, `markdown-mode`, `xclip`) by loading `init.el` once.
 
-```sh
-emacs -nw
-```
+Then open a new shell and run `emacs -nw`.
 
-`use-package-always-ensure` is set, so on first start Emacs contacts MELPA/GNU
-ELPA and installs the 5 external packages (`magit`, `rust-mode`, `which-key`,
-`company`, `markdown-mode`) automatically — no manual `package-install` needed.
-This requires network access; on an offline/firewalled remote box, do this
-step once with network available, or copy over the resulting `~/.emacs.d/elpa/`
-directory from a machine that already has it (that directory is gitignored,
-so it isn't in this repo).
+On an offline box, run it once with network, or copy `~/.emacs.d/elpa/` over
+from a machine that has it (it's gitignored).
 
-**4. Install Rust + rust-analyzer** (for the Eglot/Company Rust workflow):
+### What stays on each machine
 
-```sh
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-rustup component add rust-analyzer
-```
-
-That's it — Magit, the theme (`F5` to toggle), Markdown preview (`F6`), and
-Rust completions/diagnostics should all be working. Run through `CHEATSHEET.md`
-to verify.
+- `~/tideaBoard` (tidyboard) isn't in git; `init.el` skips it when the
+  folder is missing, and skips rust-viz the same way.
+- Practice repos (`~/rust-book`, the rustlings workspace) are local git
+  repos without remotes. Push them to (private) GitHub repos to carry your
+  progress across.

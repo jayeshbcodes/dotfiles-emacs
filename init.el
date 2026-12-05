@@ -10,6 +10,13 @@
 (require 'use-package)
 (setq use-package-always-ensure t)
 
+;; Rust tools (rust-analyzer, rust-viz) live in ~/.cargo/bin. A GUI Emacs
+;; started from the Dock or a desktop launcher doesn't get the shell's PATH.
+(let ((cargo-bin (expand-file-name "~/.cargo/bin")))
+  (when (file-directory-p cargo-bin)
+    (add-to-list 'exec-path cargo-bin)
+    (setenv "PATH" (concat cargo-bin path-separator (getenv "PATH")))))
+
 ;;; Sane defaults --------------------------------------------------------------
 (setq make-backup-files nil)
 (setq auto-save-default nil)
@@ -110,7 +117,9 @@
 ;; drops) on each line. C-c C-v r annotate (re-run it after edits),
 ;; C-c C-v s step through (n/p/g/G/q), C-c C-v c clear.
 ;; Binary: `cargo install --path ~/rust-viz` — re-run after pulling updates.
+;; Skipped on machines without ~/rust-viz (bootstrap.sh clones it).
 (use-package rust-viz
+  :if (file-directory-p "~/rust-viz/emacs")
   :ensure nil
   :load-path "~/rust-viz/emacs"
   :hook (rust-mode . rust-viz-mode)
@@ -131,6 +140,7 @@
 ;; Idea + task board: ~/tideaBoard/board.org (Inbox / In Progress / Finished),
 ;; one directory (git repo or worktree) per item under ~/tideaBoard/{tasks,ideas}/.
 (use-package tidyboard
+  :if (file-directory-p "~/tideaBoard") ; local-only, not on other machines
   :ensure nil
   :load-path "~/tideaBoard"
   :commands (tidy-board tidy-side tidy-new)
